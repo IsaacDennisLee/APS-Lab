@@ -18,11 +18,11 @@ jobs:
         run: |
           set -eu
           image=ghcr.io/isaacdennislee/aps-lab
-          docker build --label org.opencontainers.image.source=https://github.com/IsaacDennisLee/APS-Lab --label org.opencontainers.image.description="Five interactive soil and plant experiments in your browser" --label org.opencontainers.image.version=5.4.0 --label org.opencontainers.image.revision="$GITHUB_SHA" -t "$image:5.4.0" -t "$image:latest" -f - docs <<'CONTAINER'
+          docker build --label org.opencontainers.image.source=https://github.com/IsaacDennisLee/APS-Lab --label org.opencontainers.image.description="Five interactive soil and plant experiments in your browser" --label org.opencontainers.image.version=5.5.0 --label org.opencontainers.image.revision="$GITHUB_SHA" -t "$image:5.5.0" -t "$image:latest" -f - docs <<'CONTAINER'
           FROM nginxinc/nginx-unprivileged:stable-alpine
           COPY index.html /usr/share/nginx/html/index.html
           CONTAINER
-          docker run -d --name lab -p 127.0.0.1:8080:8080 "$image:5.4.0"
+          docker run -d --name lab -p 127.0.0.1:8080:8080 "$image:5.5.0"
           curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8080/ -o /tmp/lab.html
           cmp docs/index.html /tmp/lab.html
       - name: Publish the verified package
@@ -31,6 +31,6 @@ jobs:
         run: |
           set -eu
           printf '%s' "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push ghcr.io/isaacdennislee/aps-lab:5.4.0
+          docker push ghcr.io/isaacdennislee/aps-lab:5.5.0
           docker push ghcr.io/isaacdennislee/aps-lab:latest
           docker logout ghcr.io

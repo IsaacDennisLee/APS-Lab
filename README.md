@@ -50,6 +50,12 @@ Hupselbrook received an extra 20 mm of scheduled irrigation in the reduced-rainf
 | Debian or Ubuntu | Install the DEB using your system package manager. |
 | Any modern browser | Extract the Web ZIP and open `index.html`. |
 
+## Keep your workspace up to date
+
+Install 5.5.0 or later once. Select **Check for updates** in the sidebar or the APS Lab menu on Mac. Save your work, then choose **Update and reload**. The app checks the release signature and the downloaded workspace before applying it. Open the same menu to restore the bundled version.
+
+Updates include the interface, charts, teaching models and animations. Native components and SWAP require a separate installation. The public desktop edition stores updates in local browser storage. Keep using the same browser and installation location. The website updates when you refresh it.
+
 ## What runs on your device?
 
 The five teaching models run in the browser. **Results** includes six saved cases. **Experiments** compares rainfall and macropore treatments, while **AI baseline** shows a prediction benchmark. **Run history** stores the latest 40 calculations and drafts in this browser. Use **Save** to keep a project file.
