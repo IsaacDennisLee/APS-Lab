@@ -1,18 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore SWAP simulations of plant transpiration, rainfall, water stress and macropore flow."><meta name="referrer" content="no-referrer"><title>APS Lab · SWAP 4.3.0</title><style>#aps-scenes .aps-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px 16px;margin:18px 0}
-#aps-scenes .aps-inputs label{font-size:12px}
-#aps-scenes .aps-inputs input{display:block;width:100%;margin-top:4px}
-#aps-scenes #aps-run{margin-top:10px}
+<meta name="description" content="Explore SWAP simulations of plant transpiration, rainfall, water stress and macropore flow."><meta name="referrer" content="no-referrer"><title>APS Lab · SWAP 4.3.0</title><style>#aps-config .aps-inputs{margin:18px 0}
+#aps-config .aps-inputs label{font-size:12px}
+#aps-config .aps-inputs input{display:block;width:100%;margin-top:4px}
+#aps-config #aps-status{display:block;margin-top:14px}
+#aps-config #aps-met{width:auto}
+#aps-apply{display:none}
+@media(max-width:920px){#aps-apply{display:flex;width:100%;margin:12px 0 22px}}
+#aps-scenes .aps-actions{margin-top:17px}
+#aps-scenes.pending #aps-run{background:var(--warn);color:var(--white)}
+#aps-settings{display:none}
+body.noSide #aps-settings{display:flex}
+#aps-motion{margin-top:16px;border-top:1px solid var(--line)}
+#aps-motion .aps-figure-title{margin:12px 0 10px;font-size:12px;color:var(--muted)}
+#aps-motion h2{color:var(--ink)}
+#aps-motion svg{display:block;width:100%;max-height:clamp(290px,43vh,510px);margin:auto;border-radius:11px;background:#f6f8fa;fill:#30475b;font-size:13px;font-weight:500}
+#aps-motion .aps-number{font-size:14px;fill:#123a5d;font-weight:660}
+#aps-motion .aps-faint{fill:#586c7e;font-size:12px}
+#aps-motion [data-inspect]{cursor:pointer}
+#aps-motion [data-inspect]:hover text{fill:#0062cc}
+#aps-motion [data-flow]:not(.active){visibility:hidden}
+#aps-motion .aps-drops path{stroke:#057ad2;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:6 32;stroke-dashoffset:calc(38px * var(--delay))}
+#aps-motion .aps-flux path{fill:none;stroke-linecap:round}
+#aps-motion .aps-flux.blue .bed{stroke:#0669bb}
+#aps-motion .aps-flux.gold .bed{stroke:#b5541b}
+#aps-motion .aps-flux.green .bed{stroke:#117965}
+#aps-motion .aps-flux .stream{stroke:#fff;stroke-dasharray:2.5 11;opacity:.75}
+#aps-motion .aps-key{margin-top:7px;color:var(--muted);font-size:11px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px}
+#aps-motion:has(.aps-cell) #aps-scale:before{background:linear-gradient(90deg,#e4f1fb,#2476aa)}
+@media(prefers-reduced-motion:no-preference){#aps-motion .aps-wash{transition:fill-opacity .16s linear}}
+#aps-scale:before{content:"";display:inline-block;vertical-align:middle;width:42px;height:8px;background:linear-gradient(90deg,#e0c295,#0a71ba);margin-right:6px;border-radius:4px}
+#aps-motion[data-shading=salt] #aps-scale:before,#aps-motion[data-shading=suction] #aps-scale:before{background:linear-gradient(90deg,#ebd7b9,#a85619)}
+#aps-scenes .aps-transport{margin:10px 0;display:flex;align-items:center;gap:9px}
+#aps-scenes .aps-transport input{min-width:24px;margin:0}
+#aps-scenes #aps-play{border-radius:50%;width:34px;height:34px;min-width:34px;padding:0}
+#aps-scenes #aps-restart{font-size:20px;color:var(--muted);width:26px}
+#aps-speed{font-size:12px;padding:5px 4px}
+#aps-guide{border-left:3px solid var(--blue);padding:2px 12px;margin:14px 0 20px}
+#aps-guide p{margin-top:5px;font-size:13px}
+#aps-guide strong{color:var(--blue);font-size:12px}
+#aps-guide select{font-weight:550}
+@keyframes aps-drip{to{stroke-dashoffset:-76px}}
+@keyframes aps-current{to{stroke-dashoffset:-27px}}
+@media(prefers-reduced-motion:no-preference){
+ #aps-motion.playing .aps-flux.active .stream{animation:aps-current var(--beat) linear infinite}
+ #aps-motion.playing .aps-drops.active path{animation:aps-drip var(--beat) linear infinite;animation-delay:calc(var(--delay) * var(--beat));stroke-dashoffset:0}
+}
+@container(max-width:470px){
+ #aps-scenes .aps-transport{gap:5px}
+ #aps-scenes .aps-actions{gap:5px}
+ #aps-scenes .aps-actions>*{font-size:12px;padding-inline:6px}
+ #aps-motion .aps-figure-title select{max-width:135px}
+ #aps-motion svg{font-size:15px}
+ #aps-motion .aps-faint,#aps-motion .aps-number{font-size:15px}
+ #aps-scenes #aps-time{min-width:63px;font-size:11px}
+}
 #aps-scenes #aps-curve{width:100%;display:block;cursor:crosshair;margin:9px 0;fill:var(--muted);font-size:13px}
 #aps-scenes #aps-hour{flex:1;accent-color:var(--blue)}
 #aps-scenes #aps-time{font-size:12px;min-width:76px;text-align:right}
 #aps-scenes #aps-result{margin-top:12px}
 #aps-scenes .scroll{max-height:285px}
 #aps-scenes details{margin-top:18px}
-#aps-scenes #aps-play{width:36px}
-#aps-scenes #aps-status{max-width:65%}
 </style>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzOTdlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NDU5NSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iaWNlIiB4MT0iMCIgeTE9IjEiIHgyPSIxIiB5Mj0iLjQiPjxzdG9wIHN0b3AtY29sb3I9IiM5YmYwZWYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNWZmZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9Ijg4MCIgaGVpZ2h0PSI4ODAiIHg9IjcyIiB5PSI3MiIgcng9IjIwMiIgZmlsbD0idXJsKCNza3kpIi8+CjxwYXRoIGZpbGw9InVybCgjaWNlKSIgZD0iTTIwMiA2MjlDMjAxIDM4MCAzNTEgMjQwIDgxNiAxOTFDODAzIDU0MyA2MjYgNzQwIDM2NiA2OThDNDQzIDYwMiA1NzkgNDU3IDcxMCAzMTNDNDg4IDQ1OSAzODAgNTY1IDI2MiA3MzRaIi8+CjxwYXRoIGQ9Ik0xOTIgNzk1QzMxNSA3MDUgNDE3IDc2OCA1NTAgNzYyQzY5MyA3NTYgNzQ2IDY5MCA4MjkgNjA3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNWZjZmYiIHN0cm9rZS13aWR0aD0iNDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"><style>:root{color-scheme:light dark;--white:#fff;--canvas:#f5f6f8;--nav:#eff2f6;--ink:#19202a;--muted:#606a7a;--line:#dfe3e9;--blue:#066bdb;--pale:#dbeafe;--teal:#087870;--warn:#985207;--mark:#edeff3;--guide:#72879b;--shadow:0 1px 4px #10203015;--left:207px;--right:272px}
 @media(prefers-color-scheme:dark){:root{--white:#1f2126;--ink:#f3f6fa;--nav:#191c20;--muted:#b2bdcc;--mark:#35393f;--line:#3c4147;--canvas:#24272c;--pale:#183a5d;--blue:#58a9ff;--teal:#62dcd0;--warn:#ffbd6b;--guide:#b0becd}}
@@ -451,6 +500,210 @@ function learn(){
  <div class="scroll"><table><thead><tr><th>1984</th><th>SWAP · mm</th><th>${tr("Persistence","持續性","持续性")}</th><th>k-NN</th></tr></thead>
  <tbody>${result.testing.map(item=>`<tr><td>${item.day}</td><td>${fmt(item.target)}</td><td>${fmt(item.previous)}</td><td>${fmt(item.estimate)}</td></tr>`).join("")}</tbody></table></div>`;
 }
+</script><script>"use strict";
+window.illustrateScene=function({kind,rows,options,layers}){
+ const stage=document.querySelector("#aps-motion"),guide=document.querySelector("#aps-guide");
+ const rich=kind==="richards",slope=kind==="slope",saline=kind==="salt",cover=kind==="cover";
+ const repeat=(count,draw)=>Array.from({length:count},(_,index)=>draw(index)).join("");
+ const names={
+  rain:tr("Rain","降雨","降雨"),infiltration:tr("Infiltration","入滲","入渗"),
+  matrix:tr("Matrix intake","基質入滲","基质入渗"),runoff:tr("Runoff","逕流","径流"),
+  evaporation:tr("Evaporation","蒸發","蒸发"),transpiration:tr("Transpiration","蒸騰","蒸腾"),
+  drainage:tr("Drainage","底排","底排"),bypass:tr("Bypass","旁路","旁路"),
+  lateral:tr("Side drain","側排","侧排"),salt:tr("Salinity","鹽濃度","盐浓度"),
+  theta:tr("Water content","含水率","含水率"),suction:tr("Suction","吸力","吸力"),
+  head:tr("Pressure head","壓力水頭","压力水头"),leached:tr("Salt loss","鹽淋出","盐淋出"),
+  uptake:tr("Root uptake","根系吸水","根系吸水"),initial:tr("Initial","初始","初始"),
+  runon:tr("From upslope","上坡來水","上坡来水")
+ };
+ const positions=[tr("Crest","坡頂","坡顶"),tr("Middle","坡中","坡中"),tr("Toe","坡腳","坡脚")];
+ const modes=rich?["theta","head"]:saline?["salt","theta","suction"]:["theta","suction"];
+ const processes=rich?["infiltration","drainage"]:["rain",...(slope?["runon","bypass","matrix"]:["infiltration"]),"runoff","evaporation","transpiration","uptake",...(cover?["lateral"]:[]),...(saline?["leached"]:[]),"drainage"];
+ const depth=rich?[0,60]:[0,...layers.map((layer,index)=>layers.slice(0,index+1).reduce((sum,part)=>sum+part.depth/10,0))];
+ const top=slope?92:115,span=slope?148:180,left=105,right=433;
+ const fall=slope?58:0;
+ const surface=offset=>top+(offset-left)/(right-left)*fall;
+ const level=(offset,cm)=>surface(offset)+cm/60*span;
+ const text=(offset,height,label,anchor="middle",css="")=>`<text x="${offset}" y="${height}" text-anchor="${anchor}" class="${css}">${label}</text>`;
+ const line=(path,ink,width=1)=>`<path d="${path}" fill="none" stroke="${ink}" stroke-width="${width}" stroke-linecap="round"/>`;
+ const label=(key,offset,height)=>`<g data-inspect="${key}">${text(offset,height,names[key])}<text class="aps-number" x="${offset}" y="${height+17}" text-anchor="middle" data-value="${key}"></text></g>`;
+ const flow=(key,path,colour="blue",width=3)=>`<g class="aps-flux ${colour}" data-flow="${key}" data-inspect="${key}"><path class="bed" d="${path}" stroke-width="${width}" marker-end="url(#aps-${colour})"/><path class="stream" d="${path}" stroke-width="${Math.max(1.5,width-.7)}"/></g>`;
+ const defs=`<defs>
+ <linearGradient id="aps-sky" x2="0" y2="1"><stop stop-color="#dceffd"/><stop offset="1" stop-color="#f6fbfc"/></linearGradient>
+ <pattern id="aps-grains" width="39" height="29" patternUnits="userSpaceOnUse"><g fill="#483b2c" opacity=".28"><ellipse cx="6" cy="9" rx="2.6" ry="1.45"/><circle cx="20" cy="4" r="1"/><circle cx="24" cy="17" r="1.4"/><circle cx="14" cy="23" r=".8"/><path d="M32 11l3 -1 2 2-4 1Z"/></g><path d="M2 21h4m21 4h5m-20-13h2" stroke="#fff" stroke-width="1.3" opacity=".5"/></pattern>
+ <pattern id="aps-stones" width="26" height="15" patternUnits="userSpaceOnUse"><path d="M2 8l2-4 7-2 4 5-7 5ZM17 12l2-5 4 2-1 4Z" fill="#fff" stroke="#705e46" stroke-width=".8" opacity=".42"/></pattern>
+ ${["blue","green","gold"].map((ink,index)=>`<marker id="aps-${ink}" markerWidth="10" markerHeight="10" refX="7" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="${["#0669bb","#117965","#b5541b"][index]}"/></marker>`).join("")}
+ </defs>`;
+ const sky=`<path d="M0 0H620V${top+fall}H${right}L${left} ${top}H0Z" fill="url(#aps-sky)"/>`;
+ function plant(offset,scale){
+  const crown=surface(offset);
+  const roots=repeat(6,index=>{
+   const length=span*(options.deep>0 ? .77+options.deep*.0018 : .42)*(.45+index*.105);
+   const reach=(index-2.5)*10;
+   const bend=reach*.4;
+   return line(`M0 0Q${bend-5} ${length*.25} ${bend} ${length*.5}T${reach} ${length}M${bend} ${length*.5}q${index%2?10:-10} 7 ${reach*.45} 20`,"#815b36",1.1);
+  });
+  const blades=repeat(11,index=>{
+   const tip=(index-5)*4.7;
+   const height=(36-Math.abs(tip)*.75)*(1+.18*Math.sin(index*5));
+   return `<path d="M0 0Q${tip*.49-4} ${-height} ${tip} ${-height}Q${tip*.6} ${-height*.88} 1.5 0Z" fill="${["#367858","#5a985a","#85ac52","#256b4e"][index%4]}"/>`;
+  });
+  const tap=options.deep?line(`M0 0q-5 ${span*.24} 0 ${span*.49}t-2 ${span*.36}m2 ${-span*.22}l-9 12m9 -8l9 10`,"#725133",1.5):"";
+  return `<g transform="translate(${offset} ${crown})"><g opacity=".82">${roots}${tap}</g><g transform="scale(${scale})">${blades}</g></g>`;
+ }
+ const axis=()=>text(66,top-8,"cm","end","aps-faint")+line(`M78 ${top}v${span}`,"#8296a6")+repeat(7,index=>{
+  const height=top+index*span/6;
+  return text(66,height+4,index*10,"end","aps-faint")+line(`M71 ${height}h7`,"#8296a6");
+ });
+ function column(){
+  const count=slope?3:1;
+  const slab=(start,end,upper,lower)=>`M${start} ${level(start,upper)}L${end} ${level(end,upper)}V${level(end,lower)}L${start} ${level(start,lower)}Z`;
+  const beds=repeat(count,station=>repeat(3,index=>{
+   const start=left+(right-left)*station/count,end=left+(right-left)*(station+1)/count;
+   const path=slab(start,end,depth[index],depth[index+1]);
+   return `<g data-layer="${index}" data-site="${station}"><path d="${path}" fill="${["#d2b289","#e6c69e","#dab587"][index]}"/><path d="${path}" class="aps-wash"/><path d="${path}" fill="url(#${cover&&index===1?"aps-stones":"aps-grains"})"/></g>`;
+  }));
+  const probes=repeat(3,index=>{
+   const center=(depth[index]+depth[index+1])/2;
+   const height=level(right,center);
+   return `<g data-layer="${index}"><line class="probe" y1="${height}" x2="465" y2="${height}" stroke="#586f82"/><circle class="pin" r="4" cy="${height}" fill="#fff" stroke="#354f67" stroke-width="2"/>${text(478,height-2,depth[index]+"–"+depth[index+1]+" cm","start","aps-faint")}<text class="aps-number" data-probe="${index}" x="478" y="${height+15}"></text></g>`;
+  });
+  const terrain=`${beds}${repeat(2,index=>line(`M${left} ${level(left,depth[index+1])}l${right-left} ${fall}`,"#f3e2c9",1.5))}
+  ${slope?repeat(2,index=>line(`M${left+(index+1)*(right-left)/3} ${top+(index+1)*fall/3}v${span}`,"#fff9",1.8)):""}
+  ${line(`M${left} ${top}l${right-left} ${fall}`,options.lai?"#6e8849":"#93643f",4)}
+  ${options.lai?repeat(6,index=>plant(132+index*54,(.65+Math.min(options.lai,6)*.07)*(1+.12*Math.sin(index*4)))):""}`;
+  const drops=repeat(26,index=>{
+   const offset=114+index*12;
+   const start=39+index%4*4;
+   return `<path d="M${offset} ${start}V${surface(offset)-4}" style="--delay:${-(index*13%29)/29}"/>`;
+  });
+  const pathways=flow("evaporation",`M121 ${top-4}q-17 -9 -6 -20t-4 -20`,"green")+
+   flow("transpiration",`M355 ${surface(355)-28}q17 -11 10 -26T381 25`,"green")+
+   flow("runoff",`M409 ${surface(409)-6}l57 ${fall*.12}`)+
+   flow(slope?"matrix":"infiltration",`M160 ${surface(160)-6}v25`,"blue",4)+
+   flow("t12",`M160 ${level(160,depth[1])-7}v21`)+flow("t23",`M160 ${level(160,depth[2])-11}v24`)+
+   flow("drainage",`M222 ${level(222,60)-5}v29`,"blue",4)+
+   repeat(3,index=>{
+    const middle=level(304,(depth[index]+depth[index+1])/2);
+    return flow("root"+index,`M273 ${middle+7}q14 0 18 -12`,"green",3);
+   })+
+   (cover?flow("lateral",`M350 ${level(350,31)}h111`,"blue",4):"")+
+   (slope?flow("bypass","M260 113l-5 29 11 11-12 13 9 46","blue",5)+flow("runon","M201 101l32 6","blue"):"")+
+   (saline?flow("salt12","M350 134v25","gold")+flow("salt23","M350 193v26","gold")+flow("leached","M350 286v32","gold"):"");
+  return sky+terrain+axis()+`<g class="aps-drops" data-flow="rain" data-inspect="rain">${drops}</g>`+pathways+
+   label("rain",58,24)+label("evaporation",192,24)+label("transpiration",465,24)+label("runoff",532,top+fall-30)+
+   label("drainage",153,319)+probes+
+   (slope?label("bypass",360,319):cover?label("lateral",360,319):saline?label("leached",409,319):"");
+ }
+ function richards(){
+  return axis()+repeat(options.cells,index=>`<rect x="105" y="${top+span*index/options.cells}" width="117" height="${span/options.cells+.15}" class="aps-cell"/>`)+
+   `<rect x="105" y="115" width="117" height="180" fill="url(#aps-grains)"/>
+   <rect x="105" y="96" width="117" height="19" fill="#8acbf5"/>
+   ${text(164,54,names.head+" "+options.top+" cm")}
+   ${flow("infiltration","M164 70v54","blue",4)}
+   ${flow("drainage","M164 286v37","blue",4)}
+   ${label("infiltration",278,60)}${label("drainage",264,319)}
+   ${repeat(7,index=>line(`M297 ${top+span*index/6}h280`,"#d1dfe7"))}
+   <g id="aps-depth-plot"></g>`;
+ }
+ const units={theta:"m³/m³",salt:"g/L",head:"cm",suction:"kPa"};
+ const select=(id,keys,title)=>`<select id="${id}" aria-label="${title}">${keys.map(key=>`<option value="${key}">${names[key]}</option>`).join("")}</select>`;
+ stage.innerHTML=`<div class="line aps-figure-title"><h2>${tr("Soil profile","土壤剖面","土壤剖面")}</h2><div class="row">${select("aps-shade",modes,tr("Profile variable","剖面變數","剖面变量"))}<span id="aps-units"></span></div></div>
+ <svg viewBox="0 0 620 348" role="img" aria-label="${tr("Water pathways and soil layers","水流路徑與土層","水流路径与土层")}">${defs}${rich?richards():column()}</svg>
+ <div class="aps-key"><span id="aps-scale"></span><span>${tr("Water · mm/h","水量 · mm/h","水量 · mm/h")}${saline?" · "+tr("Salt","鹽","盐")+" · g/m²/h":""}</span></div>`;
+ guide.innerHTML=`<div class="row">${select("aps-topic",processes,tr("Explain a process","選擇過程","选择过程"))}<strong id="aps-rate"></strong></div><p id="aps-explain"></p>`;
+ const mode=stage.querySelector("#aps-shade"),topic=guide.querySelector("#aps-topic");
+ topic.value=rich?"infiltration":slope?"bypass":cover?"lateral":saline?"leached":"rain";
+ const notes={
+  rain:tr("Rain wets the leaves first. Water reaching the ground can soak in or run off.","雨先打濕葉面，落到地面的水可滲入或流走。","雨先打湿叶面，落到地面的水可渗入或流走。"),
+  infiltration:rich?tr("The top is held at a fixed pressure head. Compare the moving profile with the dashed initial profile.","頂面保持固定壓力水頭，對照虛線初始剖面觀察濕潤過程。","顶面保持固定压力水头，对照虚线初始剖面观察湿润过程。"):tr("Water enters the top layer. The arrows below it show transfer between layers.","水先進入表土，下方箭頭顯示層間傳水。","水先进入表土，下方箭头显示层间传水。"),
+  runoff:tr("Water that cannot enter the soil flows over the surface. Try a shorter storm.","來不及滲入的水沿地表流走。試試縮短降雨歷時。","来不及渗入的水沿地表流走。试试缩短降雨历时。"),
+  evaporation:tr("Surface soil loses water to the air. Leaves reduce the share lost directly from soil.","表土水分蒸發到空氣中，葉片遮蔽可減少土面蒸發。","表土水分蒸发到空气中，叶片遮蔽可减少土面蒸发。"),
+  transpiration:tr("Roots draw water from the layers and leaves release it to the air.","根系從各層吸水，再經葉片釋放到空氣中。","根系从各层吸水，再经叶片释放到空气中。"),
+  uptake:tr("The three values show root uptake from the top, middle and bottom layers.","三個數值依次是上、中、下層的根系吸水量。","三个数值依次是上、中、下层的根系吸水量。"),
+  drainage:tr("Water leaves through the base at 60 cm. Drainage can continue after rain stops.","水從 60 cm 深處排出。停雨後仍可能繼續排水。","水从 60 cm 深处排出。停雨后仍可能继续排水。"),
+  bypass:tr("A prescribed fraction goes straight to the bottom layer. Switch positions to compare the slope.","部分水按預設比例直達底層。切換坡位比較各處。","部分水按预设比例直达底层。切换坡位比较各处。"),
+  runon:tr("Part of the runoff from the next higher position arrives here.","上方相鄰坡位的部分逕流匯入此處。","上方相邻坡位的部分径流汇入此处。"),
+  matrix:tr("This water enters the top layer. Total infiltration also includes the deep bypass.","這部分水從表層滲入，總入滲量還包括深層旁路。","这部分水从表层渗入，总入渗量还包括深层旁路。"),
+  lateral:tr("Part of the water in the middle layer drains sideways before reaching the bottom.","中間層部分水向側面排出，減少進入底層的水量。","中间层部分水向侧面排出，减少进入底层的水量。"),
+  leached:tr("Orange arrows show salt carried by water. Only salt leaving the base counts as salt loss.","橙色箭頭表示鹽隨水遷移，只有從底部排出的鹽計入淋出量。","橙色箭头表示盐随水迁移，只有从底部排出的盐计入淋出量。")
+ };
+ if(rich)notes.drainage=tr("Water can drain freely through the lower boundary at 60 cm.","水可經 60 cm 深的下邊界自由排出。","水可经 60 cm 深的下边界自由排出。");
+ let clock=0,selected=0;
+ const number=value=>value===0?"0":Math.abs(value)<.001||Math.abs(value)>=1000?value.toExponential(1):value.toFixed(3);
+ function plotDepth(row,variable){
+  const grid=stage.querySelector("#aps-depth-plot");
+  const isHead=variable==="head";
+  const low=isHead?options.initial:0;
+  const high=isHead?Math.max(options.initial+1,options.top):.45;
+  const project=value=>297+280*(value-low)/(high-low);
+  const path=frame=>frame[variable].map((value,index)=>project(value)+","+(top+frame.depths[index]*span/60)).join(" ");
+  grid.innerHTML=repeat(4,index=>{
+   const mark=low+(high-low)*index/3;
+   return text(project(mark),105,mark.toFixed(isHead?1:2),"middle","aps-faint");
+  })+`<polyline fill="none" stroke="#738899" stroke-dasharray="5 4" stroke-width="2" points="${path(rows[0])}"/>
+  <polyline fill="none" stroke="#0670cf" stroke-width="3" points="${path(row)}"/>`+
+  text(395,322,"┄  "+names.initial)+text(535,322,"━  "+row.hour+" h");
+  stage.querySelectorAll(".aps-cell").forEach((cell,index)=>{
+   const ratio=Math.min(1,Math.max(0,(row[variable][index]-low)/(high-low)));
+   cell.setAttribute("fill",`hsl(204, 64%, ${96-ratio*59}%)`);
+  });
+ }
+ function update(hour,position){
+  clock=hour;selected=position;
+  const row=rows[hour],prior=rows[Math.max(0,hour-1)];
+  const site=row.sites?row.sites[slope?position:0]:row;
+  const flux=rich?{infiltration:row.infiltration-prior.infiltration,drainage:row.drainage-prior.drainage}:{...site.flux};
+  const roots=site.uptake||flux.uptake||[];
+  roots.forEach((value,index)=>flux["root"+index]=value);
+  if(slope)flux.matrix=flux.infiltration-flux.bypass;
+  const variable=mode.value;
+  stage.dataset.shading=variable;
+  stage.querySelector("#aps-units").textContent=units[variable];
+  stage.querySelector("#aps-scale").textContent=(slope?positions[position]+" · ":"")+tr("Darker = higher","深色表示較高","深色表示较高");
+  if(rich)plotDepth(row,variable);
+  else{
+   stage.querySelectorAll("[data-site]").forEach(group=>{
+    const index=+group.dataset.layer;
+    const point=row.sites?row.sites[+group.dataset.site]:row;
+    const value=point[variable][index];
+    const amount=variable==="theta"?value/.5:Math.log1p(value)/Math.log1p(variable==="salt"?35:10000);
+    const wash=group.querySelector(".aps-wash");
+    wash.setAttribute("fill",variable==="theta"?"#006ec3":variable==="salt"?"#be5907":"#905022");
+    wash.setAttribute("fill-opacity",Math.min(.93,Math.max(0,variable==="theta"?amount**1.7:amount)));
+   });
+   stage.querySelectorAll("[data-probe]").forEach(probe=>{
+    const index=+probe.dataset.probe;
+    const offset=slope?left+(position+.5)*(right-left)/3:405;
+    const height=level(offset,(depth[index]+depth[index+1])/2);
+    probe.textContent=number(site[variable][index]);
+    const pin=probe.parentNode.querySelector(".pin"),leader=probe.parentNode.querySelector(".probe");
+    pin.setAttribute("cx",offset);pin.setAttribute("cy",height);
+    leader.setAttribute("x1",offset);leader.setAttribute("y1",height);
+   });
+  }
+  stage.querySelectorAll("[data-flow]").forEach(group=>{
+   const value=flux[group.dataset.flow];
+   group.classList.toggle("active",value>0);
+   if(group.dataset.flow==="rain")group.style.opacity=String(Math.min(.9,.28+Math.sqrt(value)/5));
+  });
+  stage.querySelectorAll("[data-value]").forEach(element=>element.textContent=number(flux[element.dataset.value]));
+  const key=topic.value;
+  const rate=key==="uptake"?roots.map(number).join(" / "):number(flux[key]);
+  guide.querySelector("#aps-rate").textContent=(slope?positions[position]+" · ":"")+rate+(key==="leached"?" g/m²/h":" mm/h");
+  guide.querySelector("#aps-explain").textContent=hour===0?tr("Initial state. Press play to follow the first hour.","初始狀態。按播放查看第一小時。","初始状态。按播放查看第一小时。"):
+   key==="rain"&&flux.rain===0?tr("No rain this hour. Watch how stored water moves or returns to the air.","本小時沒有降雨。觀察土中水分如何遷移或回到空氣中。","本小时没有降雨。观察土中水分如何迁移或回到空气中。"):
+   key==="rain"&&!options.lai?tr("With no leaves, rain reaches the surface directly.","沒有葉片攔截，雨水直接到達地表。","没有叶片拦截，雨水直接到达地表。"):notes[key];
+ }
+ mode.onchange=topic.onchange=()=>update(clock,selected);
+ stage.onclick=event=>{
+  const key=event.target.closest("[data-inspect]")?.dataset.inspect;
+  if(!key)return;
+  topic.value=key.startsWith("root")?"uptake":key.startsWith("salt")?"leached":key==="t12"||key==="t23"?(slope?"matrix":"infiltration"):key;
+  update(clock,selected);
+ };
+ return {update};
+};
 </script><script>(() => {
 "use strict";
 const Column = (() => {
@@ -844,8 +1097,8 @@ const Richards = (() => {
 
 const seeds={...Field.defaults,salt:{...Column.defaults,initialSalt:1,stress:true},richards:{...Richards.defaults}};
 const options=Object.fromEntries(Object.entries(seeds).map(([key,seed])=>[key,{...seed}]));
-let kind="aps", hour=24, metric="storage", position=2, current, interval, metricMap;
-const inside=query=>document.querySelector("#aps-scenes "+query);
+let kind="aps", hour=1, metric="storage", position=2, current, interval, metricMap, animation, speed=1;
+const inside=query=>document.querySelector(query);
 const labels=()=>({
  aps:tr("Vegetated soil","植被土柱","植被土柱"),
  slope:tr("Slope bypass","邊坡旁路","边坡旁路"),
@@ -918,13 +1171,20 @@ function buildPanel(){
  return `<section id="aps-scenes">
  <div class="line"><h1>${tr("APS scenarios","APS 場景","APS 场景")}</h1><button id="aps-export">CSV</button></div>
  <p class="detail">${tr("Independent teaching models · computed in this window · separate from SWAP","獨立教學模型 · 在本視窗計算 · 與 SWAP 分開","独立教学模型 · 在本窗口计算 · 与 SWAP 分开")}</p>
- <div class="row spaced"><select id="aps-kind" aria-label="${tr("Scenario","場景","场景")}">${choices}</select>${positionSelect}<button id="aps-reset">${tr("Reset","重設","重置")}</button></div>
+ <div class="row aps-actions"><select id="aps-kind" aria-label="${tr("Scenario","場景","场景")}">${choices}</select>${positionSelect}<button id="aps-settings">${tr("Inputs","參數","参数")}</button><div class="spacer"></div><button id="aps-run" class="primary">${tr("Run model","執行模型","运行模型")}</button></div>
+ <div id="aps-config"><div class="line"><h2>${tr("Model inputs","模型參數","模型参数")}</h2><button id="aps-reset" class="action">${tr("Reset","重設","重置")}</button></div>
  <div class="aps-inputs">${parameters()}</div>${saltOptions}
- <div class="line"><button id="aps-run" class="primary">${tr("Run model","執行模型","运行模型")}</button><small role="status" id="aps-status"></small></div>
+ <small role="status" id="aps-status"></small><button class="primary" id="aps-apply">${tr("Run model","執行模型","运行模型")}</button></div>
+ <div id="aps-motion"></div>
+ <div class="aps-transport">
+ <button id="aps-restart" class="simple" aria-label="${tr("Return to hour zero","回到初始時刻","回到初始时刻")}">↺</button>
+ <button id="aps-play" class="primary">▶</button>
+ <input id="aps-hour" type="range" min="0" step="1" aria-label="${tr("Time","時間","时间")}"><output id="aps-time"></output>
+ <select id="aps-speed" aria-label="${tr("Playback speed","播放速度","播放速度")}">${[.25,.5,1,2,4].map(rate=>`<option value="${rate}" ${rate===speed?"selected":""}>${rate}×</option>`).join("")}</select></div>
+ <div id="aps-guide"></div>
  <div class="panel"><div class="line"><h2>${tr("Hourly response","逐時響應","逐时响应")}</h2><select id="aps-variable" aria-label="${tr("Variable","變數","变量")}"></select></div>
  <div class="legend">${titles().map((title,index)=>`<span><i class="key ${index?"alt":""}"></i>${title}</span>`).join("")}</div>
  <svg id="aps-curve" viewBox="0 0 640 190" role="img" aria-label="${tr("Hourly response","逐時響應","逐时响应")}"></svg>
- <div class="row"><button id="aps-play">▷</button><input id="aps-hour" type="range" min="0" step="1" aria-label="${tr("Time","時間","时间")}"><output id="aps-time"></output></div>
  <div id="aps-result"></div><div id="aps-profile"></div>
  <details><summary>${tr("Water balance and assumptions","水量平衡與假設","水量平衡与假设")}</summary><div id="aps-notes"></div></details></div></section>`;
 }
@@ -1009,6 +1269,7 @@ function draw(){
  inside("#aps-hour").max=duration;
  inside("#aps-hour").value=hour;
  inside("#aps-time").textContent=hour+" / "+duration+" h";
+ animation.update(hour,position);
  inside("#aps-result").innerHTML=`<div class="row readout">${series.map((values,index)=>`<span class="${index?"teal":"blue"}">${titles()[index]} · ${format(values[hour])} ${unit}</span>`).join("")}${series.length===2?`<span>Δ ${format(series[0][hour]-series[1][hour])} ${unit}</span>`:""}</div>`;
  profile();
 }
@@ -1016,23 +1277,49 @@ function stop(){
  clearInterval(interval);
  interval=null;
  const button=inside("#aps-play");
- if(button){button.textContent="▷";button.setAttribute("aria-label",tr("Play","播放","播放"))}
+ if(button){
+  button.textContent="▶";
+  button.title=tr("Play","播放","播放");
+  button.setAttribute("aria-label",button.title);
+  inside("#aps-motion").classList.remove("playing");
+ }
 }
+function play(){
+ if(!current)return;
+ if(hour>=current[0].length-1){hour=0;draw()}
+ const button=inside("#aps-play");
+ button.textContent="Ⅱ";
+ button.title=tr("Pause","暫停","暂停");
+ button.setAttribute("aria-label",button.title);
+ const stage=inside("#aps-motion");
+ stage.classList.add("playing");
+ stage.style.setProperty("--beat",.95/speed+"s");
+ interval=setInterval(()=>{
+  if(!button.isConnected||document.hidden){stop();return}
+  hour++;draw();
+  if(hour>=current[0].length-1)stop();
+ },(kind==="richards"?800:360)/speed);
+}
+window.stopScenes=stop;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 function run(){
  stop();
  try{
   current=pairedRuns();
+  animation=window.illustrateScene({kind,rows:current[0],options:options[kind],layers:Field.profiles[kind]||Column.soil});
+  inside("#aps-scenes").classList.remove("pending");
   metricMap=metrics();
   if(!metricMap[metric])metric="storage";
   inside("#aps-variable").innerHTML=Object.entries(metricMap).map(([key,[name,unit]])=>`<option value="${key}" ${key===metric?"selected":""}>${name} · ${unit}</option>`).join("");
   draw();
   inside("#aps-status").textContent=tr("Computed locally","本機計算完成","本机计算完成");
   inside("#aps-export").disabled=false;
- }catch{
+ }catch(error){
+  console.warn(error.message);
   inside("#aps-status").textContent=tr("Check the parameters or reduce the grid size.","請檢查參數或減少網格數。","请检查参数或减少网格数。");
   inside("#aps-export").disabled=true;
   inside("#aps-variable").innerHTML="";
-  ["#aps-result","#aps-profile","#aps-curve","#aps-notes"].forEach(query=>inside(query).innerHTML="");
+  ["#aps-result","#aps-profile","#aps-curve","#aps-notes","#aps-motion","#aps-guide"].forEach(query=>inside(query).innerHTML="");
   current=null;
  }
 }
@@ -1050,26 +1337,32 @@ function saveCSV(){
 
 function rebuild(){
  stop();
+ inside("#aps-config").remove();
  document.querySelector("#aps-scenes").outerHTML=buildPanel();
  mount();
 }
 function mount(){
  stop();
+ inside("#aps-dock").append(inside("#aps-config"));
+ inside("#aps-settings").onclick=()=>{
+  document.body.classList.remove("noSide");
+  if(window.innerWidth<=920)document.body.classList.add("noNav");
+ };
  inside("#aps-kind").onchange=event=>{
   kind=event.target.value;
-  hour=kind==="richards"?6:24;
+  hour=1;
   metric="storage";rebuild();
  };
  inside("#aps-reset").onclick=()=>{
   options[kind]={...seeds[kind]};
-  hour=kind==="richards"?6:24;
+  hour=1;
   metric="storage";position=2;rebuild();
  };
  const positionBox=inside("#aps-position");
  if(positionBox)positionBox.onchange=event=>{position=+event.target.value;if(current)draw()};
  const readInputs=()=>{
   const candidate={...options[kind]};
-  for(const element of document.querySelectorAll("#aps-scenes [data-param-aps]")){
+  for(const element of document.querySelectorAll("#aps-config [data-param-aps]")){
    if(!element.reportValidity())return;
    candidate[element.dataset.paramAps]=+element.value;
   }
@@ -1085,10 +1378,11 @@ function mount(){
  };
  const changed=()=>{
   stop();
+  inside("#aps-scenes").classList.add("pending");
   inside("#aps-export").disabled=true;
   inside("#aps-status").textContent=tr("Inputs changed. Run again.","參數已改，請重新計算。","参数已改，请重新计算。");
  };
- document.querySelectorAll("#aps-scenes [data-param-aps]").forEach(element=>element.oninput=changed);
+ document.querySelectorAll("#aps-config [data-param-aps]").forEach(element=>element.oninput=changed);
  if(kind==="salt"){
   inside("#aps-pattern").onchange=changed;
   inside("#aps-met").onchange=event=>{
@@ -1100,10 +1394,12 @@ function mount(){
  inside("#aps-run").onclick=()=>{
   const candidate=readInputs();
   if(!candidate)return;
-  options[kind]=candidate;run();
+  options[kind]=candidate;hour=1;run();
+  if(current&&window.innerWidth<=920)document.body.classList.add("noSide");
   if(current&&globalThis.APS_WEB)remember({kind,position,inputs:{...candidate}});
  };
  inside("#aps-variable").onchange=event=>{metric=event.target.value;if(current)draw()};
+ inside("#aps-apply").onclick=()=>inside("#aps-run").click();
  inside("#aps-hour").oninput=event=>{stop();hour=+event.target.value;if(current)draw()};
  inside("#aps-curve").onpointerdown=event=>{
   if(!current)return;
@@ -1112,17 +1408,12 @@ function mount(){
   hour=Math.round(Math.max(0,Math.min(1,((event.clientX-box.left)*640/box.width-86)/535))*(current[0].length-1));
   draw();
  };
- inside("#aps-play").onclick=()=>{
-  if(!current)return;
-  if(interval){stop();return}
-  if(hour>=current[0].length-1)hour=0;
-  const button=inside("#aps-play");
-  button.textContent="Ⅱ";button.setAttribute("aria-label",tr("Pause","暫停","暂停"));
-  interval=setInterval(()=>{
-   if(!button.isConnected||hour>=current[0].length-1){stop();return}
-   hour++;draw();
-  },kind==="richards"?320:100);
+ inside("#aps-play").onclick=()=>interval?stop():play();
+ inside("#aps-speed").onchange=event=>{
+  speed=Number(event.target.value);
+  if(interval){stop();play()}
  };
+ inside("#aps-restart").onclick=()=>{stop();if(current){hour=0;draw()}};
  inside("#aps-export").onclick=saveCSV;
  run();
 }
@@ -1141,7 +1432,7 @@ window.restoreScene=item=>{
   next[key]=value;
  }
  kind=item.kind;options[kind]=next;position=item.position;
- hour=kind==="richards"?6:24;
+ hour=1;
  metric="storage";
  setView("soil");
 };
@@ -1258,7 +1549,7 @@ function compact(){
 function sidebar(){
  const tabs=caption();
  const section=entries=>entries.map(key=>button(key,tabs[key],key,"side "+(view===key?"active":""))).join("");
- $("nav").innerHTML=`<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzOTdlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NDU5NSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iaWNlIiB4MT0iMCIgeTE9IjEiIHgyPSIxIiB5Mj0iLjQiPjxzdG9wIHN0b3AtY29sb3I9IiM5YmYwZWYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNWZmZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9Ijg4MCIgaGVpZ2h0PSI4ODAiIHg9IjcyIiB5PSI3MiIgcng9IjIwMiIgZmlsbD0idXJsKCNza3kpIi8+CjxwYXRoIGZpbGw9InVybCgjaWNlKSIgZD0iTTIwMiA2MjlDMjAxIDM4MCAzNTEgMjQwIDgxNiAxOTFDODAzIDU0MyA2MjYgNzQwIDM2NiA2OThDNDQzIDYwMiA1NzkgNDU3IDcxMCAzMTNDNDg4IDQ1OSAzODAgNTY1IDI2MiA3MzRaIi8+CjxwYXRoIGQ9Ik0xOTIgNzk1QzMxNSA3MDUgNDE3IDc2OCA1NTAgNzYyQzY5MyA3NTYgNzQ2IDY5MCA4MjkgNjA3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNWZjZmYiIHN0cm9rZS13aWR0aD0iNDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="">APS Lab <small>5.3</small></div>
+ $("nav").innerHTML=`<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzOTdlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NDU5NSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iaWNlIiB4MT0iMCIgeTE9IjEiIHgyPSIxIiB5Mj0iLjQiPjxzdG9wIHN0b3AtY29sb3I9IiM5YmYwZWYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNWZmZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9Ijg4MCIgaGVpZ2h0PSI4ODAiIHg9IjcyIiB5PSI3MiIgcng9IjIwMiIgZmlsbD0idXJsKCNza3kpIi8+CjxwYXRoIGZpbGw9InVybCgjaWNlKSIgZD0iTTIwMiA2MjlDMjAxIDM4MCAzNTEgMjQwIDgxNiAxOTFDODAzIDU0MyA2MjYgNzQwIDM2NiA2OThDNDQzIDYwMiA1NzkgNDU3IDcxMCAzMTNDNDg4IDQ1OSAzODAgNTY1IDI2MiA3MzRaIi8+CjxwYXRoIGQ9Ik0xOTIgNzk1QzMxNSA3MDUgNDE3IDc2OCA1NTAgNzYyQzY5MyA3NTYgNzQ2IDY5MCA4MjkgNjA3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNWZjZmYiIHN0cm9rZS13aWR0aD0iNDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="">APS Lab <small>5.4</small></div>
  <h3>${tr("Workspace","工作區","工作区")}</h3>${section(["trend","setup","clock"])}
  <h3>${tr("Case studies","研究算例","研究算例")}</h3>${Object.keys(names).filter(key=>key!="custom"||saved.custom||site=="custom").map(key=>button("case:"+key,names[key],"pin","side "+(key===site?"active":""))).join("")}
  <h3>${tr("Research","研究工具","研究工具")}</h3>${section(["lab","model","soil"])}
@@ -1266,6 +1557,13 @@ function sidebar(){
  <select id="language" aria-label="Language">${["English","繁體中文","简体中文"].map((word,index)=>option(index,word,index==language)).join("")}</select>`;
 }
 function toolbar(){
+ if(view==="soil"&&!job){
+  $("header").innerHTML=`${button("nav","","left","simple",tr("Sidebar","側邊欄","侧栏"))}
+  <strong>${caption().soil}</strong><div class="spacer"></div>
+  ${button("clock",caption().clock,"clock","simple optional")}
+  ${button("side","","right","simple",tr("Model inputs","模型參數","模型参数"))}`;
+  return;
+ }
  $("header").innerHTML=`${button("nav","","left","simple",tr("Sidebar","側邊欄","侧栏"))}
  <strong>${caption()[view]}</strong><div class="spacer"></div>
  ${button("open",tr("Open","開啟","打开"),"open","simple",tr("Open project or SWAP files","開啟專案或輸入檔案","打开项目或输入文件"))}
@@ -1287,7 +1585,7 @@ function caveat(){
 }
 function inspector(){
  if(view==="soil"){
-  $("aside").innerHTML=`<h2>${caption().soil}</h2><p class="note">${tr("These five teaching models run in this browser. Edit inputs above the plot and recalculate. They use separate equations from SWAP.","五個教學模型在本頁運算。修改圖表上方參數後重新計算。模型方程與 SWAP 分開。","五个教学模型在本页运算。修改图表上方参数后重新计算。模型方程与 SWAP 分开。")}</p>${button("trend",caption().trend,"trend") }`;
+  $("aside").innerHTML='<div id="aps-dock"></div>';
   return;
  }
  const daily=active.template?site!=="andelst":Object.keys(active.files).some(name=>name.endsWith(".met"))&&site!=="custom";
@@ -1315,6 +1613,7 @@ function historyView(){
  ${item.error||item.note?`<p class="note warn">${esc(item.error||item.note)}</p>`:""}</div>`).join("")}`;
 }
 function render(){
+ window.stopScenes();
  document.documentElement.lang=["en","zh-Hant","zh-Hans"][language];
  sidebar();toolbar();inspector();showStatus();
  $("main").innerHTML=({trend,setup:editor,clock:historyView,lab:experiments,model:learn,soil:window.apsScenes})[view]();
@@ -1512,6 +1811,7 @@ document.addEventListener("change",async event=>{
 });
 document.addEventListener("keydown",event=>{
  if(!(event.metaKey||event.ctrlKey))return;
+ if(view==="soil"&&event.key==="Enter"){event.preventDefault();$("#aps-run").click();return}
  const key=({s:"save",o:"open",Enter:"run"})[event.key];
  if(key){event.preventDefault();action(key).catch(error=>popup(error.message))}
 });
@@ -1520,6 +1820,8 @@ async function boot(){
  if(web){
   paired=web.paired;storms=web.storms;readHistory();
   await switchSite("hupsel");
+  if(location.hash==="#scenarios")view="soil";
+  window.addEventListener("hashchange",()=>{if(location.hash==="#scenarios")setView("soil")});
   compact();render();
   return;
  }

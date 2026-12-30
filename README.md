@@ -4,7 +4,9 @@
 
 How much water stays in soil after a storm? Change rainfall, root uptake or drainage, then follow water through the soil profile hour by hour. APS Lab runs five experiments in your browser and lets you explore selected results from SWAP 4.3.0.
 
-![APS Lab comparing water storage in vegetated and bare soil over 168 hours](media/lab.png)
+![APS Lab showing rainfall, roots and soil layers in the animated profile](media/lab.png)
+
+[Explore the animated profiles](https://isaacdennislee.github.io/APS-Lab/#scenarios). Press **Play** below the soil column or drag the timeline. With the default rainfall, go from hour 24 to 25 to see what continues after the rain stops. Select a flow arrow or use the menu below the controls to see its hourly rate and explanation. The arrows show direction. Use the numbers to compare rates.
 
 ## Try a two-minute experiment
 

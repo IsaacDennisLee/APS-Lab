@@ -11,6 +11,8 @@
 
 ## Experiments
 
+The animated cross section uses hourly model output. Blue arrows show water movement, green arrows show plant uptake or vapour loss and orange arrows show salt transport. Arrows are schematic. For the slope, the diagram reports local fluxes at the selected position, while the chart reports slope averages for cumulative fluxes. For Richards infiltration, the displayed boundary rates come from differences between consecutive hourly totals. The chart and CSV retain cumulative fluxes.
+
 | Model | Reference or boundary | Interpretation |
 |---|---|---|
 | Vegetated soil | Leaf area index set to zero with the same soil | The reference removes canopy effects and plant uptake together. |
