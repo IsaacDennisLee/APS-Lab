@@ -23,7 +23,7 @@ jobs:
           COPY index.html /usr/share/nginx/html/index.html
           CONTAINER
           docker run -d --name lab -p 127.0.0.1:8080:8080 "$image:5.3.0"
-          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:8080/ -o /tmp/lab.html
+          curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8080/ -o /tmp/lab.html
           cmp docs/index.html /tmp/lab.html
       - name: Publish the verified package
         env:
